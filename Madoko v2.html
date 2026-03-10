@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Madoko Enterprise · building construction</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #f9fafc;
+      color: #1e2b37;
+      line-height: 1.5;
+    }
+
+    /* container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* top contact bar */
+    .top-bar {
+      background: #0b1a2a;
+      color: #e0e7ef;
+      padding: 0.5rem 0;
+      font-size: 0.9rem;
+      border-bottom: 3px solid #f5b041;
+    }
+
+    .top-bar .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem 1.5rem;
+    }
+
+    .top-bar a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .top-bar a:hover {
+      color: #f5b041;
+      text-decoration: underline;
+    }
+
+    .top-contacts i {
+      margin-right: 0.3rem;
+      color: #f5b041;
+    }
+
+    .reg-badge {
+      background: #2c4056;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+
+    /* header */
+    .main-header {
+      background: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      padding: 0.8rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .main-header .container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #0f2a3f;
+    }
+
+    .logo .pty {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #f39c12;
+      margin-left: 0.2rem;
+    }
+
+    .slogan {
+      font-size: 0.9rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #4a6572;
+      font-weight: 400;
+      border-left: 3px solid #f5b041;
+      padding-left: 0.7rem;
+      margin-top: 0.2rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #1e2b37;
+      transition: 0.2s;
+      font-size: 1.05rem;
+    }
+
+    .nav-links a:hover {
+      color: #f39c12;
+    }
+
+    /* hero */
+    .hero {
+      background: linear-gradient(85deg, #102b3f 0%, #1d4057 100%);
+      background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 12px, rgba(0,0,0,0.02) 12px, rgba(0,0,0,0.02) 24px), linear-gradient(135deg, #0a1f2e, #1d3b4e);
+      color: white;
+      padding: 3.5rem 0;
+    }
+
+    .hero .container {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .hero h2 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      line-height: 1.2;
+      max-width: 700px;
+    }
+
+    .hero .highlight {
+      color: #f7b731;
+      border-bottom: 3px solid #f7b731;
+      display: inline-block;
+      padding-bottom: 0.2rem;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      opacity: 0.9;
+      margin-bottom: 1rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #f5b041;
+      color: #0b1f2a;
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+      transition: 0.2s;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .btn i {
+      margin-right: 0.4rem;
+    }
+
+    .btn:hover {
+      background: #ffa726;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.25);
+    }
+
+    /* section general */
+    section {
+      padding: 4rem 0;
+    }
+
+    .section-title {
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: #0f2a3f;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-sub {
+      color: #5a707d;
+      font-size: 1.2rem;
+      margin-bottom: 2.5rem;
+      border-left: 5px solid #f5b041;
+      padding-left: 1rem;
+    }
+
+    /* services grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: white;
+      border-radius: 24px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.04);
+      transition: 0.25s ease;
+      border: 1px solid #edf2f7;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px rgba(0, 0, 0, 0.08);
+      border-color: #f5b041;
+    }
+
+    .service-card i {
+      font-size: 3rem;
+      color: #f39c12;
+      margin-bottom: 1.2rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+      color: #1d3c50;
+    }
+
+    .service-card p {
+      color: #4f6775;
+      font-size: 0.95rem;
+    }
+
+    /* registration & about */
+    .reg-section {
+      background: white;
+      border-radius: 2rem;
+      box-shadow: 0 20px 40px rgba(0,20,30,0.05);
+      padding: 2.5rem 2rem;
+      margin-top: 1rem;
+    }
+
+    .reg-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .reg-left {
+      flex: 2 1 300px;
+    }
+
+    .reg-right {
+      flex: 1.5 1 250px;
+      background: #f2f6f9;
+      border-radius: 1.5rem;
+      padding: 2rem 1.8rem;
+      border-left: 6px solid #f5b041;
+    }
+
+    .reg-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+      font-size: 1.1rem;
+    }
+
+    .reg-item i {
+      font-size: 2rem;
+      color: #f39c12;
+      min-width: 2.5rem;
+      text-align: center;
+    }
+
+    .reg-item strong {
+      color: #0f2a3f;
+    }
+
+    .nhbrc-badge {
+      background: #1e3d59;
+      color: white;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      font-weight: 600;
+      display: inline-block;
+      font-size: 1rem;
+      margin-top: 0.8rem;
+    }
+
+    /* contact details panel */
+    .contact-panel {
+      background: linear-gradient(145deg, #f5f7fa, #ffffff);
+      border-radius: 2rem;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.04);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 1.2rem;
+      align-items: center;
+      background: white;
+      padding: 1.2rem 1.8rem;
+      border-radius: 60px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+      border: 1px solid #e9ecf0;
+    }
+
+    .contact-item i {
+      font-size: 2rem;
+      color: #f5b041;
+      width: 2.2rem;
+    }
+
+    .contact-item a {
+      text-decoration: none;
+      color: #1e2b37;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .contact-item a:hover {
+      color: #f39c12;
+      text-decoration: underline;
+    }
+
+    /* footer */
+    footer {
+      background: #0d1e2b;
+      color: #b0c4d9;
+      padding: 2.5rem 0 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #263e52;
+      padding-top: 2rem;
+      margin-top: 2rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-bottom a {
+      color: #f5b041;
+      text-decoration: none;
+    }
+
+    /* responsive tweaks */
+    @media (max-width: 768px) {
+      .main-header .container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+      .nav-links {
+        margin-top: 0.5rem;
+        flex-wrap: wrap;
+        gap: 1.2rem;
+      }
+      .hero h2 {
+        font-size: 2.1rem;
+      }
+      .top-bar .container {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .reg-flex {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .contact-item {
+        border-radius: 30px;
+        padding: 1rem;
+      }
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h2 {
+        font-size: 1.8rem;
+      }
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+      .service-card {
+        padding: 1.5rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- top contact & reg strip -->
+  <div class="top-bar">
+    <div class="container">
+      <div class="top-contacts">
+        <i class="fas fa-phone-alt"></i> <a href="tel:0721409666">072 140 9666</a>&nbsp;&nbsp;|&nbsp;
+        <a href="tel:0621877476">062 187 7476</a>&nbsp;&nbsp;|&nbsp;
+        <i class="fas fa-envelope"></i> <a href="mailto:madokobus@telkomsa.net">madokobus@telkomsa.net</a>
+      </div>
+      <div class="reg-badge">
+        <i class="fas fa-registered"></i> NHBRC 1-212330441
+      </div>
+    </div>
+  </div>
+
+  <!-- header with logo & nav -->
+  <header class="main-header">
+    <div class="container">
+      <div class="logo">
+        <h1>Madoko Enterprise <span class="pty">(Pty)Ltd</span></h1>
+        <div class="slogan">MBE building construction</div>
+      </div>
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO (home) -->
+  <section id="home" class="hero">
+    <div class="container">
+      <h2>Solid foundations,<br><span class="highlight">exceptional finishes</span></h2>
+      <p><i class="fas fa-hard-hat" style="margin-right: 0.4rem;"></i> New property development · Renovation · Plumbing · Painting · Ceilings</p>
+      <a href="#contact" class="btn"><i class="fas fa-calendar-check"></i> Request a quote</a>
+    </div>
+  </section>
+
+  <!-- SERVICES section -->
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title">Our expertise</h2>
+      <div class="section-sub">what we deliver best</div>
+      <div class="services-grid">
+        <!-- service 1 -->
+        <div class="service-card">
+          <i class="fas fa-building"></i>
+          <h3>New development</h3>
+          <p>Turnkey projects, from foundation to handover</p>
+        </div>
+        <!-- service 2 -->
+        <div class="service-card">
+          <i class="fas fa-house-chimney"></i>
+          <h3>Renovation</h3>
+          <p>Extend, remodel & upgrade homes or offices</p>
+        </div>
+        <!-- service 3 -->
+        <div class="service-card">
+          <i class="fas fa-faucet"></i>
+          <h3>Plumbing</h3>
+          <p>Installations, repairs & maintenance</p>
+        </div>
+        <!-- service 4 -->
+        <div class="service-card">
+          <i class="fas fa-paint-roller"></i>
+          <h3>Painting</h3>
+          <p>Interior & exterior, decorative finishes</p>
+        </div>
+        <!-- service 5 -->
+        <div class="service-card">
+          <i class="fas fa-layer-group"></i>
+          <h3>Ceiling solutions</h3>
+          <p>Suspended, bulkheads, cornices & repairs</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGISTRATION & ACCREDITATION (combined) -->
+  <section>
+    <div class="container">
+      <div class="reg-section">
+        <div class="reg-flex">
+          <div class="reg-left">
+            <h2 style="font-size: 2rem; color: #0f2a3f; margin-bottom: 0.5rem;">Registered & accredited</h2>
+            <p style="font-size: 1.1rem; color: #375a6d; margin-bottom: 2rem;">Madoko Enterprise is fully registered with the necessary industry bodies – trust and quality assured.</p>
+            <div class="reg-item">
+              <i class="fas fa-stamp"></i>
+              <div><strong>Company registration:</strong><br>2014007915/07</div>
+            </div>
+            <div class="reg-item">
+              <i class="fas fa-shield-alt"></i>
+              <div><strong>NHBRC registration:</strong><br>1-212330441 (Home Building)</div>
+            </div>
+            <div class="reg-item">
+              <i class="fas fa-medal"></i>
+              <div><strong>Specialisations:</strong><br>Dev, Renovation, Plumbing, Painting, Ceilings</div>
+            </div>
+          </div>
+          <div class="reg-right">
+            <i class="fas fa-check-circle" style="font-size: 3rem; color: #f5b041; margin-bottom: 1rem;"></i>
+            <h3 style="font-size: 1.8rem; color: #0b2d40;">NHBRC</h3>
+            <p style="margin: 0.8rem 0;">National Home Builders Registration Council</p>
+            <div class="nhbrc-badge"><i class="fas fa-id-card"></i> Reg: 1-212330441</div>
+            <hr style="margin: 1.5rem 0; border: 1px dashed #cbd6e0;">
+            <p><i class="fas fa-clock"></i> Operating since 2014 · fully compliant</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT section with phones, email and reg numbers -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Get in touch</h2>
+      <div class="section-sub">call, mail or connect</div>
+
+      <div class="contact-panel">
+        <div class="contact-grid">
+          <!-- phone 1 -->
+          <div class="contact-item">
+            <i class="fas fa-mobile-alt"></i>
+            <div><a href="tel:0721409666">072 140 9666</a></div>
+          </div>
+          <!-- phone 2 -->
+          <div class="contact-item">
+            <i class="fas fa-phone"></i>
+            <div><a href="tel:0621877476">062 187 7476</a></div>
+          </div>
+          <!-- email -->
+          <div class="contact-item">
+            <i class="fas fa-envelope-open-text"></i>
+            <div><a href="mailto:madokobus@telkomsa.net">madokobus@telkomsa.net</a></div>
+          </div>
+        </div>
+
+        <!-- extra reg details for clarity -->
+        <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; margin-top: 2.5rem; background: #f0f5fa; border-radius: 2rem; padding: 1.5rem 2rem;">
+          <span><i class="fas fa-building" style="color: #f5b041;"></i> <strong>Reg:</strong> 2014007915/07</span>
+          <span><i class="fas fa-home" style="color: #f5b041;"></i> <strong>NHBRC:</strong> 1-212330441</span>
+          <span><i class="fas fa-tools"></i> <strong>MBE</strong> building construction</span>
+        </div>
+
+        <!-- small note -->
+        <p style="margin-top: 1.8rem; font-size: 1rem; color: #2e4a5e;"><i class="fas fa-map-pin"></i> Based in Gauteng · Free estimates · References available</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between;">
+        <div>
+          <h3 style="color: white; font-size: 1.6rem;">Madoko Enterprise</h3>
+          <p style="color: #b0c9db;">(Pty)Ltd · MBE building construction</p>
+          <p><i class="fas fa-phone-alt"></i> 072 140 9666 / 062 187 7476</p>
+        </div>
+        <div>
+          <p><i class="fas fa-envelope"></i> madokobus@telkomsa.net</p>
+          <p><i class="fas fa-file-contract"></i> NHBRC 1-212330441</p>
+          <p><i class="fas fa-registered"></i> 2014007915/07</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Madoko Enterprise (Pty)Ltd – all rights reserved</span>
+        <span style="display: flex; gap: 1rem;">
+          <a href="#home"><i class="fas fa-arrow-up"></i> top</a>
+          <span>📋 built with responsibility</span>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- small smooth scroll enhancer (optional) -->
+  <script>
+    // optional: close any imagined gaps, just for better mobile interaction
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href === "#" || href === "") return;
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
